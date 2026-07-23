@@ -1,0 +1,6 @@
+{
+  "name": "VeriText — AI Detector & Humanizer",
+  "description": "Check text for AI-generated patterns and rewrite it to read naturally, with sentence and word-level highlights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

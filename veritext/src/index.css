@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Premium light palette: warm ivory paper, deep forest-pine accent, brass-gold
+     and clay secondaries, near-black ink for headings. Soft shadows do the work
+     that a dark background used to, so surfaces stay legible without ever going
+     pure white or pure black. */
+  --paper: #FAF7F0;
+  --paper-raised: #FFFFFF;
+  --paper-deep: #F0EAD9;
+  --ink: #201D17;
+  --ink-soft: #5B5647;
+  --ink-faint: #928C7A;
+  --pine: #1F6F52;
+  --pine-soft: rgba(31, 111, 82, 0.08);
+  --gold: #A9762E;
+  --gold-soft: rgba(169, 118, 46, 0.10);
+  --clay: #B85C3B;
+  --clay-soft: rgba(184, 92, 59, 0.09);
+  --sage: #5D8F49;
+  --rule: #E7E0CD;
+
+  /* used by the custom select control */
+  --select-arrow-color: #928C7A;
+}
+
+* {
+  border-color: var(--rule);
+}
+
+html, body {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: 'Literata', Georgia, serif;
+  background-image:
+    /* faint warm glow, top center */
+    radial-gradient(ellipse 900px 520px at 50% -10%, rgba(169, 118, 46, 0.06), transparent 60%),
+    /* barely-there vignette to keep the edges from feeling flat */
+    radial-gradient(ellipse 1200px 900px at 50% 40%, rgba(32, 29, 23, 0) 45%, rgba(32, 29, 23, 0.035) 100%),
+    /* fine paper grain */
+    radial-gradient(circle at 1px 1px, rgba(32, 29, 23, 0.045) 1px, transparent 0);
+  background-size: auto, auto, 22px 22px;
+  background-attachment: fixed, fixed, fixed;
+  min-height: 100vh;
+}
+
+/* Cards sit on ivory, not white, so they need their own lift instead of relying
+   on a dark backdrop for contrast. */
+.rounded-2xl {
+  box-shadow: 0 1px 2px rgba(32, 29, 23, 0.04), 0 10px 30px -14px rgba(32, 29, 23, 0.12);
+}
+
+.rounded-full {
+  box-shadow: none;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.font-mono {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+::selection {
+  background-color: var(--gold-soft);
+  color: var(--ink);
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--paper-deep);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ink-faint);
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in {
+    animation: fade-in 0.25s ease-out;
+  }
+
+  @keyframes ink-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .animate-ink-fill {
+    animation: ink-fill 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in, .animate-ink-fill {
+    animation: none;
+  }
+}
+
+/* Visible keyboard focus, always */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Premium select / dropdown styling                                */
+/* ---------------------------------------------------------------- */
+
+.select-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.select-premium {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: var(--paper-raised);
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 0.5rem 2.25rem 0.5rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.select-premium:hover {
+  border-color: var(--gold);
+  background-color: var(--paper-deep);
+  color: var(--ink);
+}
+
+.select-premium:active {
+  transform: translateY(0.5px);
+}
+
+.select-premium:focus-visible {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft), 0 1px 2px rgba(0, 0, 0, 0.25);
+  color: var(--ink);
+}
+
+.select-premium:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* dropdown panel itself, supported in Chromium/Firefox */
+.select-premium option {
+  background-color: var(--paper-raised);
+  color: var(--ink);
+}
+
+.select-arrow {
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--select-arrow-color);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.select-wrap:hover .select-arrow {
+  color: var(--gold);
+}
+
+.select-wrap:focus-within .select-arrow {
+  color: var(--gold);
+  transform: translateY(-50%) rotate(180deg);
+}
